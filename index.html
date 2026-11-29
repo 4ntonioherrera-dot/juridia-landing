@@ -312,11 +312,15 @@
   .closing .h-md { max-width: 24ch; }
   .closing .btn { margin-top: 28px; }
   footer { background: var(--ink); color: var(--muted-dark); font-size: .875rem; }
-  .foot { display: grid; gap: 40px; padding-top: 64px; padding-bottom: 40px; border-top: 1px solid var(--line-dark); }
-  @media (min-width: 900px) { .foot { grid-template-columns: 4fr 8fr; } }
-  .foot .mark { font-family: var(--serif); font-size: 3.4rem; line-height: 1; color: var(--fg-dark); letter-spacing: -0.03em; }
+  .foot { display: grid; gap: 48px; padding-top: 80px; padding-bottom: 56px; border-top: 1px solid var(--line-dark); }
+  @media (min-width: 900px) { .foot { grid-template-columns: 5fr 7fr; gap: 64px; } }
+  .foot-marca .wm { font-family: var(--serif); font-size: 2rem; line-height: 1; letter-spacing: -0.02em; color: var(--fg-dark); }
+  .foot-marca p { margin-top: 16px; max-width: 22rem; color: var(--muted-dark); line-height: 1.55; }
+  .foot-marca .btn { margin-top: 24px; }
+  .foot-gigante { overflow: hidden; font-family: var(--serif); font-size: clamp(5.5rem, 24vw, 21rem); line-height: .78; letter-spacing: -0.05em; text-align: center; padding-top: 8px; user-select: none;
+    background: linear-gradient(180deg, rgba(250,250,249,.16), rgba(250,250,249,.02) 85%); -webkit-background-clip: text; background-clip: text; color: transparent; }
   .cols { display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px; }
-  @media (min-width: 640px) { .cols { grid-template-columns: repeat(3, 1fr); } }
+  @media (min-width: 560px) { .cols { grid-template-columns: repeat(3, 1fr); } }
   .cols h4 { margin: 0 0 12px; font-weight: 400; font-size: .85rem; color: #78736c; }
   .cols a { display: flex; align-items: center; min-height: 44px; color: #d6d1ca; }
   @media (min-width: 900px) { .cols a { min-height: 34px; } }
@@ -436,7 +440,7 @@
   .s3.st-in .monitor { opacity: 1; transform: none; }
   .mscreen { position: relative; height: 350px; border: 12px solid #1c1b1a; border-bottom-width: 22px; border-radius: 14px; background: #fafaf9; overflow: hidden; display: grid; grid-template-columns: 100px 1fr; }
   .neck { width: 70px; height: 50px; margin: 0 auto; background: linear-gradient(90deg, #8a857e, #d6d3cf, #8a857e); }
-  .foot { width: 220px; height: 12px; margin: 0 auto; border-radius: 10px 10px 4px 4px; background: linear-gradient(#dad6d1, #a8a29e); }
+  .mfoot { width: 220px; height: 12px; margin: 0 auto; border-radius: 10px 10px 4px 4px; background: linear-gradient(#dad6d1, #a8a29e); }
   .mchat { padding: 16px; display: flex; flex-direction: column; gap: 10px; transition: padding-right .7s; }
   .s3.st-doc .mchat { padding-right: 270px; }
   .mtitle { font-weight: 700; font-size: 12px; color: #1c1b1a; letter-spacing: .02em; padding-bottom: 8px; border-bottom: 1px solid #efedea; }
@@ -674,7 +678,7 @@
   .cinta-track { display: flex; width: max-content; animation: cinta 46s linear infinite; }
   .cinta:hover .cinta-track { animation-play-state: paused; }
   .cinta-track span { display: inline-flex; align-items: center; gap: 28px; padding: 22px 14px; font-family: var(--serif); font-size: clamp(1.1rem, 1.8vw, 1.45rem); letter-spacing: -0.01em; white-space: nowrap; color: #3b3935; }
-  .cinta-track span::after { content: "§"; color: #b8b3ab; font-size: .9em; }
+  .cinta-track span::after { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--ink); flex: none; }
   @keyframes cinta { to { transform: translateX(-50%); } }
 
   /* Sección del vídeo principal: crece al entrar en pantalla */
@@ -768,8 +772,12 @@
 
   /* Cierre con vídeo */
   .closing.cine { padding-top: 160px; padding-bottom: 160px; background: #15130f; }
-  .closing.cine video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -3; filter: grayscale(.5) brightness(.42) contrast(1.1); }
+  .closing.cine video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -3; filter: grayscale(.6) brightness(.38) contrast(1.1) blur(7px); transform: scale(1.08); }
   .closing.cine::before { content: ""; position: absolute; inset: 0; z-index: -2; background: radial-gradient(70% 90% at 0% 50%, rgba(15,14,13,.85), transparent 75%); }
+  .closing.cine .label { color: rgba(250,250,249,.7); }
+  .ctas-cierre { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 32px; }
+  .ctas-cierre .btn { margin-top: 0; }
+  .closing.cine .btn-line { border-color: rgba(250,250,249,.45); }
   .closing.cine .h-md { font-size: clamp(2.2rem, 5vw, 4.2rem); line-height: 1.04; max-width: 18ch; }
 
   @media (prefers-reduced-motion: reduce) {
@@ -1018,7 +1026,7 @@
                   <i style="--w:92%"></i><i style="--w:78%"></i><i style="--w:88%"></i><i style="--w:64%"></i><i style="--w:90%"></i><i style="--w:72%"></i><i style="--w:84%"></i><i style="--w:50%"></i>
                 </div>
               </div>
-              <div class="neck"></div><div class="foot"></div>
+              <div class="neck"></div><div class="mfoot"></div>
             </div>
           </div>
 
@@ -1389,21 +1397,30 @@
 <section class="sec dark closing cine">
   <video class="auto" src="media/maletin-ley.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
   <div class="wrap">
-    <h2 class="serif h-md">Lleva la inteligencia artificial a tu despacho, con fuentes que puedes verificar</h2>
-    <a href="#reserva" class="btn btn-paper" data-cta="cierre">Solicitar acceso</a>
+    <p class="label">Beta privada · plazas limitadas</p>
+    <h2 class="serif h-md" style="margin-top:18px">Lleva la inteligencia artificial a tu despacho, con fuentes que puedes verificar</h2>
+    <div class="ctas-cierre">
+      <a href="#reserva" class="btn btn-paper" data-cta="cierre">Solicitar acceso</a>
+      <a href="#demo" class="btn btn-line">Probar la demo</a>
+    </div>
   </div>
 </section>
 </main>
 
 <footer>
   <div class="wrap foot">
-    <span class="mark" aria-hidden="true">J</span>
+    <div class="foot-marca">
+      <span class="wm">Juridia</span>
+      <p>La inteligencia artificial jurídica que cita sus fuentes. Para despachos y departamentos legales, en la web, iOS y Android.</p>
+      <a href="#reserva" class="btn btn-paper" data-cta="pie">Solicitar acceso</a>
+    </div>
     <div class="cols">
-      <div><h4>Producto</h4><a href="#plataforma">Plataforma</a><a href="#producto">Funciones</a><a href="#video">Vídeos</a></div>
+      <div><h4>Producto</h4><a href="#plataforma">Plataforma</a><a href="#producto">Funciones</a><a href="#ver">Vídeos</a><a href="#demo">Demo</a></div>
       <div><h4>Confianza</h4><a href="#seguridad">Seguridad</a><a href="privacidad.html">Privacidad</a><a href="#ia">Fuentes verificables</a></div>
-      <div><h4>Empresa</h4><a href="#fundador">Fundador</a><a href="https://herreraysociados.lovable.app" target="_blank" rel="noopener">Herrera y Asociados</a><a href="#reserva">Solicitar acceso</a></div>
+      <div><h4>Empresa</h4><a href="#fundador">Fundador</a><a href="https://herreraysociados.lovable.app" target="_blank" rel="noopener">Herrera y Asociados</a><a href="#faq">Preguntas frecuentes</a></div>
     </div>
   </div>
+  <div class="wrap foot-gigante" aria-hidden="true">Juridia</div>
   <div class="wrap legalbar">
     <span>© <span id="y"></span> Juridia · Un producto de Herrera y Asociados — Legal &amp; Business Consulting</span>
     <span>Venezuela · Latinoamérica · Europa</span>
