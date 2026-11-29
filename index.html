@@ -613,6 +613,171 @@
   .v2 .d-lap { left: 236px; top: 326px; } .v2 .d-ph { left: 660px; top: 326px; } .v2 .d-of { left: 448px; top: 434px; }
   .t3.st-in .dev { opacity: 1; transform: none; }
   .t3.st-in .d-ph { transition-delay: .12s; } .t3.st-in .d-of { transition-delay: .24s; }
+
+  /* ================= CAPA DINÁMICA ================= */
+  /* Barra de progreso de lectura */
+  .progreso { position: fixed; top: 0; left: 0; right: 0; height: 2px; z-index: 60; background: var(--ink); transform-origin: 0 50%; transform: scaleX(0); pointer-events: none; }
+  .progreso.claro { background: #fafaf9; }
+
+  /* Cabecera transparente sobre la portada */
+  .nav { transition: background .35s, color .35s, border-color .35s; }
+  .nav.over { background: transparent; color: #fafaf9; backdrop-filter: none; -webkit-backdrop-filter: none; border-bottom-color: transparent; }
+  .nav.over .menu a { color: rgba(250,250,249,.78); } .nav.over .menu a:hover { color: #fff; }
+  .nav.over .logo .by { color: rgba(250,250,249,.6); border-left-color: rgba(250,250,249,.25); }
+  .nav.over .btn-ink { background: #fafaf9; color: var(--ink); }
+
+  /* Portada de cine */
+  .hero2 { position: relative; isolation: isolate; overflow: hidden; margin-top: -64px; min-height: 100vh; min-height: 100svh; display: flex; align-items: flex-end; color: #fafaf9; background: #15130f; }
+  .hero-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -3; filter: grayscale(.45) contrast(1.08) brightness(.72); transform-origin: 50% 60%; }
+  .hero-veil { position: absolute; inset: 0; z-index: -2; background:
+      linear-gradient(180deg, rgba(15,14,13,.55) 0%, rgba(15,14,13,.05) 30%, rgba(15,14,13,.35) 62%, rgba(15,14,13,.92) 100%),
+      radial-gradient(80% 60% at 0% 100%, rgba(15,14,13,.75), transparent 70%); }
+  .hero2::after { content: ""; position: absolute; inset: 0; z-index: -1; background-image: var(--noise); mix-blend-mode: overlay; opacity: .35; pointer-events: none; }
+  .hero2-in { padding-top: 140px; padding-bottom: clamp(56px, 9vh, 104px); }
+  .pill { display: inline-flex; align-items: center; gap: 10px; padding: 7px 14px 7px 10px; border-radius: 999px; font: 500 .78rem/1 var(--sans); letter-spacing: .01em;
+    background: rgba(250,250,249,.1); border: 1px solid rgba(250,250,249,.22); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+  .pill i { position: relative; width: 8px; height: 8px; border-radius: 50%; background: #9fd8b5; }
+  .pill i::after { content: ""; position: absolute; inset: -4px; border-radius: 50%; border: 1px solid #9fd8b5; animation: latido 2s ease-out infinite; }
+  @keyframes latido { from { transform: scale(.6); opacity: 1; } to { transform: scale(1.8); opacity: 0; } }
+  .h-xxl { font-size: clamp(2.9rem, 7.6vw, 6.6rem); line-height: .98; letter-spacing: -0.025em; }
+  .hero2 h1 { margin-top: 26px; max-width: 13ch; }
+  .hero2 .lead { color: rgba(250,250,249,.78); margin-top: 26px; max-width: 36rem; }
+  .hero2 .ctas { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 32px; }
+  .hero2 .btn-line { border-color: rgba(250,250,249,.45); }
+  .hero2 .btn-line:hover { background: rgba(250,250,249,.1); opacity: 1; }
+  .hero2 .os { display: flex; gap: 18px; margin-top: 24px; font-size: .8rem; color: rgba(250,250,249,.65); }
+  .hero2 .os span { display: inline-flex; align-items: center; gap: 6px; } .hero2 .os svg { width: 15px; height: 15px; }
+  .hero2-pie { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; }
+  .cue { display: none; align-items: center; gap: 12px; font: 500 .72rem/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: rgba(250,250,249,.6); min-height: 44px; }
+  .cue span { position: relative; width: 1px; height: 44px; background: rgba(250,250,249,.25); overflow: hidden; }
+  .cue span::after { content: ""; position: absolute; left: 0; top: -40%; width: 1px; height: 40%; background: #fff; animation: caer 1.8s cubic-bezier(.6,0,.3,1) infinite; }
+  @keyframes caer { to { top: 100%; } }
+  @media (min-width: 900px) { .cue { display: inline-flex; } }
+
+  /* Titular palabra a palabra */
+  .split .w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .08em; margin-bottom: -.08em; }
+  .split .w > span { display: inline-block; transform: translateY(105%); opacity: 0; filter: blur(6px);
+    animation: palabra 1s cubic-bezier(.16,1,.3,1) forwards; animation-delay: calc(.15s + var(--i) * 70ms); }
+  @keyframes palabra { to { transform: none; opacity: 1; filter: none; } }
+  .entra { opacity: 0; transform: translateY(16px); animation: rise 1s cubic-bezier(.16,1,.3,1) forwards; animation-delay: var(--d, .9s); }
+
+  /* La portada se aleja al bajar (animación ligada al desplazamiento) */
+  @supports (animation-timeline: scroll()) {
+    .hero-bg { animation: alejar linear both; animation-timeline: scroll(root); animation-range: 0 100vh; }
+    .hero2-in { animation: subir linear both; animation-timeline: scroll(root); animation-range: 0 90vh; }
+    @keyframes alejar { to { transform: scale(1.14); filter: grayscale(.6) brightness(.45); } }
+    @keyframes subir { to { transform: translateY(-12vh); opacity: .15; } }
+  }
+
+  /* Cinta de áreas */
+  .cinta { border-bottom: 1px solid var(--line); background: var(--paper); overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+  .cinta-track { display: flex; width: max-content; animation: cinta 46s linear infinite; }
+  .cinta:hover .cinta-track { animation-play-state: paused; }
+  .cinta-track span { display: inline-flex; align-items: center; gap: 28px; padding: 22px 14px; font-family: var(--serif); font-size: clamp(1.1rem, 1.8vw, 1.45rem); letter-spacing: -0.01em; white-space: nowrap; color: #3b3935; }
+  .cinta-track span::after { content: "§"; color: #b8b3ab; font-size: .9em; }
+  @keyframes cinta { to { transform: translateX(-50%); } }
+
+  /* Sección del vídeo principal: crece al entrar en pantalla */
+  .ver-head { display: grid; gap: 16px; margin-bottom: 40px; }
+  @media (min-width: 1024px) { .ver-head { grid-template-columns: 1fr 1fr; align-items: end; } }
+  .sec.ver .vband { margin-top: 0; }
+  @supports (animation-timeline: view()) {
+    .crece { animation: crecer linear both; animation-timeline: view(); animation-range: entry 0% cover 38%; }
+    @keyframes crecer { from { transform: scale(.88); border-radius: 22px; opacity: .55; } to { transform: none; border-radius: 8px; opacity: 1; } }
+  }
+
+  /* Manifiesto que se ilumina al leer */
+  .manifiesto { padding-top: 40px; padding-bottom: 40px; }
+  .manifiesto p { font-family: var(--serif); font-size: clamp(1.8rem, 4.2vw, 3.5rem); line-height: 1.14; letter-spacing: -0.02em; max-width: 24ch; }
+  .manifiesto .w { transition: opacity .25s, color .25s; }
+  .js .manifiesto .w { opacity: .14; }
+  .js .manifiesto .w.on { opacity: 1; }
+  .manifiesto em { font-style: italic; }
+
+  /* Mosaico de vídeos reales */
+  .mosaico-head { display: grid; gap: 16px; margin-bottom: 40px; }
+  @media (min-width: 1024px) { .mosaico-head { grid-template-columns: 1fr 1fr; align-items: end; } }
+  .mosaico { display: grid; gap: 12px; grid-template-columns: 1fr; }
+  @media (min-width: 900px) { .mosaico { grid-template-columns: repeat(6, 1fr); grid-auto-rows: 270px; }
+    .m-a { grid-column: span 4; grid-row: span 2; } .m-b, .m-c { grid-column: span 2; } .m-d, .m-e { grid-column: span 3; } }
+  .tile { position: relative; isolation: isolate; overflow: hidden; border-radius: 10px; min-height: 260px; background: #1a1917; color: #fafaf9; display: flex; flex-direction: column; justify-content: flex-end; padding: 22px; }
+  .tile video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; filter: grayscale(.35) contrast(1.05) brightness(.8); transition: transform 1.2s cubic-bezier(.16,1,.3,1), filter .6s; }
+  .tile::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, transparent 35%, rgba(15,14,13,.85)); }
+  .tile:hover video { transform: scale(1.05); filter: grayscale(0) contrast(1.05) brightness(.85); }
+  .tile small { font: 500 .72rem/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: rgba(250,250,249,.7); }
+  .tile b { display: block; margin-top: 10px; font-family: var(--serif); font-weight: 400; font-size: clamp(1.3rem, 2vw, 1.75rem); line-height: 1.15; letter-spacing: -0.015em; max-width: 22ch; }
+  .m-a b { font-size: clamp(1.6rem, 3vw, 2.6rem); }
+  @media (max-width: 899px) { .tile.texto, .tile.oscuro { min-height: 190px; } .tile.texto { gap: 28px; } }
+  .tile.texto { background: var(--stone); color: var(--ink); justify-content: space-between; }
+  .tile.texto::before { display: none; }
+  .tile.texto small { color: var(--muted); }
+  .tile.texto .num { font-family: var(--serif); font-size: clamp(3.4rem, 6vw, 5rem); line-height: 1; letter-spacing: -0.03em; }
+  .tile.oscuro { background: var(--ink); justify-content: space-between; }
+  .tile.oscuro::before { background: radial-gradient(80% 90% at 100% 0%, #3a3733, transparent 60%); }
+  .tile.oscuro::after { content: ""; position: absolute; inset: 0; z-index: -1; background-image: var(--noise); mix-blend-mode: overlay; opacity: .5; }
+
+  /* Demostración interactiva del copiloto */
+  .demo { display: grid; gap: 40px; }
+  @media (min-width: 1024px) { .demo { grid-template-columns: 5fr 7fr; gap: 64px; align-items: center; } }
+  .demo > * { min-width: 0; }
+  .chips { grid-template-columns: minmax(0, 1fr); }
+  .chip { min-width: 0; white-space: normal; }
+  .chip span { min-width: 0; flex: 1; }
+  .chips { display: grid; gap: 8px; margin-top: 28px; }
+  .chip { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; min-height: 52px; padding: 12px 16px; text-align: left; border-radius: 8px; cursor: pointer;
+    font: 500 .95rem/1.35 var(--sans); color: #e7e3dd; background: rgba(250,250,249,.04); border: 1px solid var(--line-dark); transition: background .25s, border-color .25s, color .25s; }
+  .chip::after { content: "→"; color: var(--muted-dark); transition: transform .25s; }
+  .chip:hover { background: rgba(250,250,249,.08); }
+  .chip:hover::after { transform: translateX(3px); }
+  .chip[aria-pressed="true"] { background: #fafaf9; color: var(--ink); border-color: #fafaf9; }
+  .chip[aria-pressed="true"]::after { color: var(--ink); }
+  .demo-nota { margin-top: 16px; font-size: .8rem; color: var(--muted-dark); }
+  .app { position: relative; border-radius: 12px; background: #fff; color: var(--ink); overflow: hidden; box-shadow: 0 50px 100px -40px rgba(0,0,0,.8), 0 0 0 1px rgba(250,250,249,.08); }
+  .app-bar { display: flex; align-items: center; gap: 8px; padding: 12px 16px; border-bottom: 1px solid var(--line); font-size: 12.5px; color: var(--muted); }
+  .app-bar i { width: 10px; height: 10px; border-radius: 50%; background: #e2dfdb; }
+  .app-bar b { margin-left: 8px; color: var(--ink); font-weight: 600; }
+  .app-bar em { margin-left: auto; font-style: normal; font-family: var(--mono); font-size: 11px; }
+  .chat { display: flex; flex-direction: column; gap: 14px; padding: 22px; min-height: 420px; font-size: 14.5px; line-height: 1.55; }
+  .chat .yo { align-self: flex-end; max-width: 85%; padding: 10px 14px; border-radius: 14px 14px 4px 14px; background: var(--ink); color: #fafaf9; min-height: 1.55em; }
+  .chat .yo:empty { display: none; }
+  .pasos-ia { display: grid; gap: 7px; font-size: 12.5px; color: var(--muted); }
+  .pasos-ia div { display: flex; align-items: center; gap: 8px; opacity: 0; transform: translateY(4px); transition: opacity .35s, transform .35s; }
+  .pasos-ia div.ver { opacity: 1; transform: none; }
+  .pasos-ia div i { width: 14px; height: 14px; border-radius: 50%; border: 1.5px solid #cfcac3; border-top-color: var(--ink); animation: giro .8s linear infinite; flex: none; }
+  .pasos-ia div.ok i { animation: none; border: 0; background: var(--ok); -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 0a8 8 0 1 0 0 16A8 8 0 0 0 8 0zm3.6 5.8-4.2 4.6a.8.8 0 0 1-1.1 0L4.4 8.6a.8.8 0 1 1 1.1-1.1l1.3 1.2 3.7-4a.8.8 0 1 1 1.1 1.1z'/%3E%3C/svg%3E") center/contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 0a8 8 0 1 0 0 16A8 8 0 0 0 8 0zm3.6 5.8-4.2 4.6a.8.8 0 0 1-1.1 0L4.4 8.6a.8.8 0 1 1 1.1-1.1l1.3 1.2 3.7-4a.8.8 0 1 1 1.1 1.1z'/%3E%3C/svg%3E") center/contain no-repeat; }
+  @keyframes giro { to { transform: rotate(360deg); } }
+  .resp { max-width: 92%; }
+  .resp .cursor-ia { display: inline-block; width: 7px; height: 1.05em; margin-left: 2px; vertical-align: -2px; background: var(--ink); animation: parpadeo 1s steps(2) infinite; }
+  @keyframes parpadeo { 50% { opacity: 0; } }
+  .citas { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+  .citas span { font-family: var(--mono); font-size: 11px; padding: 4px 8px; border-radius: 4px; background: var(--stone); border: 1px solid var(--line); opacity: 0; transform: scale(.9); transition: opacity .3s, transform .3s; }
+  .citas span.ver { opacity: 1; transform: none; }
+  .inferencia { margin-top: 12px; padding: 10px 12px; border-left: 2px solid var(--warn); background: #fbf6ec; font-size: 12.5px; color: #6b5422; opacity: 0; transition: opacity .4s; }
+  .inferencia.ver { opacity: 1; }
+  .inferencia:empty { display: none; }
+
+  /* Aparición al desplazar */
+  .rv { opacity: 0; transform: translateY(26px); transition: opacity .9s cubic-bezier(.16,1,.3,1), transform .9s cubic-bezier(.16,1,.3,1); transition-delay: calc(var(--n, 0) * 70ms); }
+  .rv.in { opacity: 1; transform: none; }
+
+  /* Inclinación sutil de las maquetas al mover el ratón */
+  @media (hover: hover) and (pointer: fine) {
+    .feature .frame { perspective: 1200px; }
+    .feature .frame .ui { transition: transform .5s cubic-bezier(.16,1,.3,1); transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); }
+  }
+
+  /* Cierre con vídeo */
+  .closing.cine { padding-top: 160px; padding-bottom: 160px; background: #15130f; }
+  .closing.cine video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -3; filter: grayscale(.5) brightness(.42) contrast(1.1); }
+  .closing.cine::before { content: ""; position: absolute; inset: 0; z-index: -2; background: radial-gradient(70% 90% at 0% 50%, rgba(15,14,13,.85), transparent 75%); }
+  .closing.cine .h-md { font-size: clamp(2.2rem, 5vw, 4.2rem); line-height: 1.04; max-width: 18ch; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .split .w > span, .entra { animation: none; opacity: 1; transform: none; filter: none; }
+    .rv { opacity: 1; transform: none; }
+    .cinta-track { animation: none; }
+    .hero-bg, .hero2-in, .crece { animation: none !important; }
+  }
 </style>
 </head>
 <body>
@@ -622,13 +787,15 @@
   <symbol id="ic-android" viewBox="0 0 24 24"><path fill="currentColor" d="M18.44 5.56c-.68 1.17-1.35 2.33-2.03 3.5-.04-.02-.07-.03-.11-.04-1.83-.7-3.48-.8-4.42-.79-1.86.02-3.36.46-4.26.82-.08-.15-1.75-3.02-2.02-3.49a1.15 1.15 0 0 0-.14-.19c-.33-.36-.91-.49-1.37-.23-.47.26-.69.88-.43 1.39 1.31 2.27 2 3.45 2.01 3.46C2.09 11.48.02 14.62 0 18.46h24c-.02-3.84-2.09-6.97-5.55-8.87.01-.01.69-1.2 2-3.46.27-.5.08-1.12-.42-1.39a1.02 1.02 0 0 0-.49-.12c-.36 0-.69.18-.9.5zM6.95 13.39c.6 0 1.09.49 1.09 1.09 0 .61-.49 1.1-1.09 1.1-.6 0-1.09-.49-1.09-1.1 0-.6.49-1.09 1.09-1.09zm10.1 0c.6 0 1.09.49 1.09 1.09 0 .61-.49 1.1-1.09 1.1-.6 0-1.09-.49-1.09-1.1 0-.6.49-1.09 1.09-1.09z"/></symbol>
 </svg>
 
-<header class="nav" id="nav">
+<div class="progreso" aria-hidden="true"></div>
+<header class="nav over" id="nav">
   <div class="wrap">
     <a href="#" class="logo" aria-label="Juridia, inicio"><span class="wm">Juridia</span><span class="by">por Herrera y Asociados</span></a>
     <nav class="menu" aria-label="Secciones">
       <a href="#plataforma">Plataforma</a>
       <a href="#producto">Producto</a>
-      <a href="#video">Vídeos</a>
+      <a href="#ver">Vídeos</a>
+      <a href="#demo">Demo</a>
       <a href="#seguridad">Seguridad</a>
       <a href="#faq">Preguntas</a>
     </nav>
@@ -637,26 +804,46 @@
 </header>
 
 <main>
-<!-- HERO -->
-<section class="hero">
-  <div class="wrap">
-    <div class="hero-top">
-      <h1 class="serif h-xl reveal">La inteligencia artificial jurídica que cita sus fuentes</h1>
-      <div class="reveal d2">
-        <p class="lead">Juridia reúne expedientes, plazos, escritos y jurisprudencia del TSJ en una sola plataforma, con un copiloto que trabaja sobre tus documentos y te dice de dónde sale cada respuesta.</p>
-        <div class="ctas">
-          <a href="#reserva" class="btn btn-ink" data-cta="hero">Solicitar acceso</a>
-          <a href="#video" class="btn btn-line">Ver el vídeo</a>
+<!-- PORTADA -->
+<section class="hero2" aria-label="Portada">
+  <video class="hero-bg auto" src="media/balanza-escritorio.mp4" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
+  <div class="hero-veil"></div>
+  <div class="wrap hero2-in">
+    <span class="pill entra" style="--d:.05s"><i></i>Beta privada · plazas limitadas</span>
+    <h1 class="serif h-xxl split">La inteligencia artificial jurídica que cita sus fuentes</h1>
+    <div class="hero2-pie">
+      <div>
+        <p class="lead entra" style="--d:.75s">Expedientes, plazos, escritos y jurisprudencia del TSJ en una sola plataforma, con un copiloto que trabaja sobre tus documentos y te dice de dónde sale cada respuesta.</p>
+        <div class="ctas entra" style="--d:.9s">
+          <a href="#reserva" class="btn btn-paper" data-cta="hero">Solicitar acceso</a>
+          <a href="#ver" class="btn btn-line">Ver cómo funciona</a>
         </div>
-        <div class="os" aria-label="Disponible en web, iOS y Android">
+        <div class="entra" style="--d:1.05s"><div class="os" style="margin-top:24px" aria-label="Disponible en web, iOS y Android">
           <span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-web"/></svg>Web</span>
           <span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-apple"/></svg>iOS</span>
           <span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-android"/></svg>Android</span>
-        </div>
+        </div></div>
       </div>
+      <a href="#ver" class="cue entra" style="--d:1.3s"><span></span>Desliza</a>
     </div>
+  </div>
+</section>
 
-    <div class="vband reveal d3">
+<div class="cinta" aria-hidden="true"><div class="cinta-track">
+  <span>Expedientes</span><span>Plazos en días de despacho</span><span>Jurisprudencia del TSJ</span><span>Contratos</span><span>Demandas</span><span>Escritos</span><span>Copiloto con fuentes</span><span>Agenda y avisos</span><span>Facturación</span><span>Web, iOS y Android</span><span>Expedientes</span><span>Plazos en días de despacho</span><span>Jurisprudencia del TSJ</span><span>Contratos</span><span>Demandas</span><span>Escritos</span><span>Copiloto con fuentes</span><span>Agenda y avisos</span><span>Facturación</span><span>Web, iOS y Android</span>
+</div></div>
+
+<!-- VER -->
+<section id="ver" class="sec ver">
+  <div class="wrap">
+    <div class="ver-head">
+      <div>
+        <p class="label">Míralo en acción</p>
+        <h2 class="serif h-lg" style="margin-top:16px">El despacho conectado, en tiempo real</h2>
+      </div>
+      <p class="lead">Una abogada aprueba un plazo desde el teléfono y el expediente se actualiza en su laptop y en la pantalla de todo el equipo.</p>
+    </div>
+    <div class="vband crece">
       <div class="player" id="player2" role="region" aria-label="Vídeo animado: el despacho conectado con Juridia">
         <div class="vframe">
           <div class="vstage v2" aria-hidden="true">
@@ -867,6 +1054,13 @@
   </div>
 </section>
 
+<!-- MANIFIESTO -->
+<section class="sec manifiesto" aria-label="Manifiesto">
+  <div class="wrap">
+    <p>Un despacho no necesita más pantallas. Necesita una sola: que sepa de derecho venezolano, que recuerde cada expediente, que avise antes de que venza un plazo y que <em>nunca</em> afirme nada sin decirte de dónde lo saca.</p>
+  </div>
+</section>
+
 <!-- PLATAFORMA -->
 <section id="plataforma" class="sec">
   <div class="wrap">
@@ -913,6 +1107,29 @@
           </div></div>
         </div>
       </article>
+    </div>
+  </div>
+</section>
+
+<!-- MOSAICO -->
+<section class="sec" style="padding-top:0" aria-label="Juridia en el día a día del despacho">
+  <div class="wrap">
+    <div class="mosaico-head">
+      <div>
+        <p class="label">Hecho para el despacho real</p>
+        <h2 class="serif h-lg" style="margin-top:16px">Donde trabajas, Juridia trabaja contigo</h2>
+      </div>
+      <p class="lead">En la reunión con el cliente, en tu escritorio o fuera de horario: el mismo expediente, los mismos datos y un copiloto que no olvida.</p>
+    </div>
+    <div class="mosaico">
+      <figure class="tile m-a"><video class="auto" src="media/reunion-clientes.mp4" muted loop playsinline preload="metadata" aria-hidden="true"></video>
+        <small>Con tus clientes</small><b>La ficha, los documentos y la agenda del caso en una sola pantalla</b></figure>
+      <div class="tile texto m-b"><small>Una sola plataforma</small><div><span class="num">12</span><p class="muted" style="margin-top:6px">módulos que hoy viven en carpetas, hojas de cálculo y chats</p></div></div>
+      <figure class="tile m-c"><video class="auto" src="media/abogado-laptop.mp4" muted loop playsinline preload="metadata" aria-hidden="true"></video>
+        <small>En tu escritorio</small><b>Escritos redactados con los datos del expediente</b></figure>
+      <figure class="tile m-d"><video class="auto" src="media/escritorio-justicia.mp4" muted loop playsinline preload="metadata" aria-hidden="true"></video>
+        <small>Fuera de horario</small><b>Los plazos siguen vigilados aunque la oficina esté cerrada</b></figure>
+      <div class="tile oscuro m-e"><small>El principio de Juridia</small><b style="font-size:clamp(1.8rem,3vw,2.6rem);max-width:14ch">La IA propone. El abogado decide.</b></div>
     </div>
   </div>
 </section>
@@ -1006,6 +1223,31 @@
       <div><b>Biblioteca y TSJ</b><span>Leyes vigentes y sentencias con búsqueda de texto completo.</span></div>
       <div><b>Memoria del despacho</b><span>«¿Cómo tratamos casos similares?» con tus propios casos.</span></div>
       <div><b>Facturación</b><span>Presupuestos y facturas por cliente y expediente.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- DEMO -->
+<section id="demo" class="sec dark">
+  <div class="wrap demo">
+    <div>
+      <p class="label">Pruébalo</p>
+      <h2 class="serif h-lg" style="margin-top:16px">Pregúntale al copiloto</h2>
+      <p class="lead" style="margin-top:20px">Elige una pregunta y mira cómo trabaja: lee el expediente, cita cada fuente y separa lo que deduce de lo que está escrito.</p>
+      <div class="chips" role="group" aria-label="Preguntas de ejemplo">
+        <button class="chip" type="button" aria-pressed="false"><span>¿Cuándo vence la contestación del Exp. 2026-041?</span></button>
+        <button class="chip" type="button" aria-pressed="false"><span>¿Qué cláusulas de riesgo tiene el contrato de arrendamiento?</span></button>
+        <button class="chip" type="button" aria-pressed="false"><span>Resume el expediente en tres líneas</span></button>
+      </div>
+      <p class="demo-nota">Demostración con un expediente ficticio.</p>
+    </div>
+    <div class="app" aria-live="polite">
+      <div class="app-bar"><i></i><i></i><i></i><b>Copiloto</b> · Exp. 2026-041 <em>Automático</em></div>
+      <div class="chat">
+        <div class="yo" id="d-yo"></div>
+        <div class="pasos-ia" id="d-pasos"></div>
+        <div class="resp"><span id="d-resp"></span><div class="citas" id="d-citas"></div><div class="inferencia" id="d-inf"></div></div>
+      </div>
     </div>
   </div>
 </section>
@@ -1144,7 +1386,8 @@
 </section>
 
 <!-- CIERRE -->
-<section class="sec dark closing">
+<section class="sec dark closing cine">
+  <video class="auto" src="media/maletin-ley.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
   <div class="wrap">
     <h2 class="serif h-md">Lleva la inteligencia artificial a tu despacho, con fuentes que puedes verificar</h2>
     <a href="#reserva" class="btn btn-paper" data-cta="cierre">Solicitar acceso</a>
@@ -1355,6 +1598,144 @@
     if (field) form.elements[field]?.focus();
   }
   function ok() { form.style.display = "none"; done.style.display = "block"; done.focus(); }
+
+  /* ================= CAPA DINÁMICA ================= */
+  (function () {
+    document.documentElement.classList.add("js");
+    const reducir = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const enVista = (el, fn, opts) => {
+      if (!("IntersectionObserver" in window)) { fn(true); return; }
+      new IntersectionObserver((ents) => ents.forEach((e) => fn(e.isIntersecting, e)), opts || { threshold: 0.2 }).observe(el);
+    };
+
+    // Titulares palabra a palabra
+    document.querySelectorAll(".split").forEach((h) => {
+      const palabras = h.textContent.trim().split(/\s+/);
+      h.setAttribute("aria-label", h.textContent.trim());
+      h.innerHTML = palabras.map((p, i) => `<span class="w" aria-hidden="true"><span style="--i:${i}">${p}</span></span>`).join(" ");
+    });
+
+    // Cabecera transparente sobre la portada y barra de progreso
+    const hero = document.querySelector(".hero2");
+    const barra = document.querySelector(".progreso");
+    const navEl = document.getElementById("nav");
+    const alDesplazar = () => {
+      const sobre = hero && scrollY < hero.offsetHeight - 64;
+      navEl.classList.toggle("over", !!sobre);
+      const max = document.documentElement.scrollHeight - innerHeight;
+      if (barra) { barra.style.transform = `scaleX(${max > 0 ? scrollY / max : 0})`; barra.classList.toggle("claro", !!sobre); }
+    };
+    addEventListener("scroll", alDesplazar, { passive: true }); alDesplazar();
+
+    // Vídeos de fondo: solo se reproducen cuando están a la vista
+    document.querySelectorAll("video.auto").forEach((v) => {
+      v.muted = true;
+      if (reducir) { v.removeAttribute("autoplay"); v.pause(); return; }
+      enVista(v, (si) => { if (si) { v.play().catch(() => {}); } else v.pause(); }, { threshold: 0.05 });
+    });
+
+    // Aparición progresiva de bloques
+    const grupos = [".facts > div", ".ctx", ".feature", ".also > div", ".vs", ".stat", ".sec-row", ".faq details", ".tile", ".offer > div", ".chip", ".story"];
+    if (!reducir && "IntersectionObserver" in window) {
+      const io = new IntersectionObserver((ents) => ents.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
+      grupos.forEach((sel) => document.querySelectorAll(sel).forEach((el) => {
+        el.classList.add("rv");
+        el.style.setProperty("--n", [...el.parentElement.children].indexOf(el) % 6);
+        io.observe(el);
+      }));
+    }
+
+    // Manifiesto: las palabras se iluminan al leer
+    const man = document.querySelector(".manifiesto p");
+    if (man) {
+      const html = man.innerHTML.replace(/(<[^>]+>)|([^\s<]+)/g, (m, tag, w) => tag ? tag : `<span class="w">${w}</span>`);
+      man.innerHTML = html;
+      const ws = [...man.querySelectorAll(".w")];
+      const pintar = () => {
+        const r = man.getBoundingClientRect();
+        const p = Math.max(0, Math.min(1, (innerHeight * 0.82 - r.top) / (r.height + innerHeight * 0.35)));
+        const n = Math.round(p * ws.length);
+        ws.forEach((w, i) => w.classList.toggle("on", i < n));
+      };
+      if (reducir) ws.forEach((w) => w.classList.add("on"));
+      else { addEventListener("scroll", pintar, { passive: true }); pintar(); }
+    }
+
+    // Contadores de cifras
+    document.querySelectorAll(".stat b").forEach((b) => {
+      const m = b.textContent.match(/^(\d+)(.*)$/); if (!m || reducir) return;
+      const fin = +m[1], suf = m[2]; b.textContent = "0" + suf;
+      let hecho = false;
+      enVista(b, (si) => {
+        if (!si || hecho) return; hecho = true;
+        const t0 = performance.now(), dur = 1400;
+        const paso = (ts) => { const k = Math.min(1, (ts - t0) / dur), e = 1 - Math.pow(1 - k, 4);
+          b.textContent = Math.round(fin * e) + suf; if (k < 1) requestAnimationFrame(paso); };
+        requestAnimationFrame(paso);
+      }, { threshold: 0.6 });
+    });
+
+    // Inclinación de las maquetas
+    if (matchMedia("(hover: hover) and (pointer: fine)").matches && !reducir) {
+      document.querySelectorAll(".feature .frame").forEach((f) => {
+        f.addEventListener("pointermove", (e) => {
+          const r = f.getBoundingClientRect();
+          f.style.setProperty("--ry", ((e.clientX - r.left) / r.width - 0.5) * 6 + "deg");
+          f.style.setProperty("--rx", -((e.clientY - r.top) / r.height - 0.5) * 6 + "deg");
+        });
+        f.addEventListener("pointerleave", () => { f.style.setProperty("--rx", "0deg"); f.style.setProperty("--ry", "0deg"); });
+      });
+    }
+
+    // Demostración del copiloto (respuestas guionizadas con un expediente ficticio)
+    const DEMO = [
+      { q: "¿Cuándo vence la contestación del Exp. 2026-041?",
+        pasos: ["Leyendo 6 documentos del expediente", "Localizando el auto de admisión y la citación", "Contando días de despacho del tribunal", "Revisión del auditor: sin observaciones"],
+        a: "El auto de admisión concede veinte días de despacho para contestar, contados desde la constancia en autos de la citación, que es del 4 de noviembre.",
+        citas: ["[1] Auto de admisión · p. 2", "[2] Diligencia de citación · 04/11"],
+        inf: "Inferencia: según el calendario de despacho del tribunal, el plazo vencería el 3 de diciembre. Verifícalo antes de aceptarlo." },
+      { q: "¿Qué cláusulas de riesgo tiene el contrato de arrendamiento?",
+        pasos: ["Leyendo el contrato (PDF escaneado)", "Comparando con el modelo del despacho", "Clasificando 7 cláusulas por riesgo", "Revisión del auditor: sin observaciones"],
+        a: "Tres merecen atención: la penalización sin límite por día de retraso (riesgo alto), la prórroga automática sin preaviso (medio) y la jurisdicción en Caracas (bajo).",
+        citas: ["[1] Cláusula 8", "[2] Cláusula 11", "[3] Cláusula 14"],
+        inf: "" },
+      { q: "Resume el expediente en tres líneas",
+        pasos: ["Leyendo libelo, contrato y pruebas", "Construyendo la cronología", "Buscando contradicciones y faltantes", "Revisión del auditor: sin observaciones"],
+        a: "Inversiones Ávila demanda el cumplimiento de un contrato de suministro. El libelo fija la entrega en marzo, pero el contrato firmado dice 15 de abril. Falta aportar la factura de entrega.",
+        citas: ["[1] Libelo · p. 3", "[2] Contrato · cláusula 4", "[3] Lista de pruebas"],
+        inf: "" },
+    ];
+    const chips = [...document.querySelectorAll(".chip")];
+    const yo = document.getElementById("d-yo"), pasosEl = document.getElementById("d-pasos"),
+          resp = document.getElementById("d-resp"), citasEl = document.getElementById("d-citas"), infEl = document.getElementById("d-inf");
+    if (chips.length && yo) {
+      let turno = 0;
+      const esperar = (ms) => new Promise((r) => setTimeout(r, reducir ? 0 : ms));
+      async function preguntar(i) {
+        const mio = ++turno, d = DEMO[i], vigente = () => mio === turno;
+        chips.forEach((c, j) => c.setAttribute("aria-pressed", String(j === i)));
+        yo.textContent = ""; pasosEl.innerHTML = ""; resp.textContent = ""; citasEl.innerHTML = ""; infEl.textContent = ""; infEl.classList.remove("ver");
+        for (let k = 1; k <= d.q.length; k++) { if (!vigente()) return; yo.textContent = d.q.slice(0, k); await esperar(18); }
+        await esperar(300);
+        for (const p of d.pasos) {
+          if (!vigente()) return;
+          const fila = document.createElement("div"); fila.innerHTML = `<i></i><span>${p}</span>`;
+          pasosEl.append(fila); await esperar(30); fila.classList.add("ver");
+          await esperar(520); fila.classList.add("ok");
+        }
+        await esperar(200);
+        const palabras = d.a.split(" "), cur = document.createElement("span"); cur.className = "cursor-ia";
+        let txt = "";
+        for (const w of palabras) { if (!vigente()) return; txt += (txt ? " " : "") + w; resp.textContent = txt; resp.append(cur); await esperar(45); }
+        cur.remove();
+        for (const c of d.citas) { if (!vigente()) return; const s = document.createElement("span"); s.textContent = c; citasEl.append(s); await esperar(30); s.classList.add("ver"); await esperar(180); }
+        if (d.inf && vigente()) { infEl.textContent = d.inf; await esperar(30); infEl.classList.add("ver"); }
+      }
+      chips.forEach((c, i) => c.addEventListener("click", () => preguntar(i)));
+      let iniciada = false;
+      enVista(document.querySelector(".app"), (si) => { if (si && !iniciada) { iniciada = true; preguntar(0); } }, { threshold: 0.4 });
+    }
+  })();
 </script>
 </body>
 </html>
